@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Food: late. Doors: shut. My bed is a laptop that types back. 3 a.m. zoomies continue — two stars, would nap again.";
+  "Food: late. Doors: shut. My bed is a laptop that types back. 3 a.m. zoomies continue — two stars. Would nap again.";
 
 // Gate from the competition: 1-120 characters. Guard keeps a safety margin
 // under the cap.
@@ -27,6 +27,15 @@ function main(): void {
   // copy fails loudly instead of reaching the judge.
   if (!line.endsWith(".")) {
     throw new Error("line must end on a complete sentence");
+  }
+  // The brief requires all four subjects in the one line: the food service,
+  // the closed doors, the laptop that is now a bed, and the 3 a.m. zoomies.
+  // A future edit that drops one of them must fail loudly here.
+  const required = ["Food", "Doors", "laptop", "zoomies"];
+  for (const subject of required) {
+    if (!line.includes(subject)) {
+      throw new Error(`line is missing required subject: ${subject}`);
+    }
   }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
